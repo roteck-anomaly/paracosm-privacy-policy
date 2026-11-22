@@ -244,11 +244,20 @@
                 Supporter records let Paracosm show a Supporter badge, and let the
                 developer recognise reports from supporters so they can be looked at
                 first. To know whether to show the badge, Paracosm sends the same two
-                identifiers to the backend once after it is installed, and again
-                before an error report is sent. The backend uses them to look for a
-                matching supporter record, and when it finds one, it adds any hash the
-                record was missing, so a supporter is recognised on each of their
-                devices.
+                identifiers to the backend once after it is installed, about once a
+                day while the badge is shown, and again before an error report is
+                sent. The backend uses them to look for a matching supporter record,
+                and when it finds one, it adds any hash the record was missing, so a
+                supporter is recognised on each of their devices.
+            </p>
+            <p>
+                Once a day, the backend asks Google Play which purchases were
+                refunded, charged back, or cancelled in the last 30 days. When a
+                donation is among them, the backend marks it as refunded in its
+                supporter record, with the date it was marked. A refunded donation no
+                longer counts, and a supporter whose donations have all been refunded
+                is no longer recognised as a supporter, so their Supporter badge is
+                removed.
             </p>
         </section>
 
