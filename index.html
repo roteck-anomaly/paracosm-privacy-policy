@@ -78,10 +78,13 @@
                 protected by the device's lock screen.
             </p>
             <p>
-                Backups created by Paracosm are saved where the user chooses. Each
-                backup includes a one-way (SHA-256) hash of the device's Android ID,
-                so that a restore can recognize whether a backup came from the same
-                device. The Android ID itself is never stored in a backup.
+                Backups created by Paracosm are saved where the user chooses. A backup
+                holds everything Paracosm keeps on the device, including its logs and
+                Error History, except the API key and the settings that belong to the
+                device itself, such as the unlock, free trial, and supporter status and
+                the Google Drive Sync connection. Restoring a backup replaces the
+                device's own copy of everything it holds, except its logs, which are
+                combined with the backup's logs.
             </p>
             <p>
                 Paracosm also stores on the device whether it has been unlocked, the
@@ -95,7 +98,7 @@
                 belong to it, so that an error report can still be sent later. These
                 copies can include parts of the user's content, such as messages and
                 story text sent to or returned by an AI model. The Error History is
-                not synchronized through Google Drive.
+                not synchronized through Google Drive, but it is included in backups.
             </p>
             <p>
                 This information remains on the device unless a feature requiring
