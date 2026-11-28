@@ -45,7 +45,7 @@
     <header>
         <div class="brand">Paracosm</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 27, 2026 (revision 3)</p>
+        <p class="updated">Last updated: November 28, 2026 (revision 3)</p>
     </header>
 
     <main>
@@ -213,9 +213,10 @@
                 Paracosm offers a free trial, which it verifies with the developer's
                 backend, running on Google Firebase. To do so, Paracosm sends the
                 device's Android ID to the backend, where it is immediately converted
-                into a one-way (SHA-256) hash. Only the hash, together with the
-                trial's start and end times, is stored, so that a trial cannot be
-                restarted on the same device. The Android ID itself is never stored.
+                into a one-way (SHA-256) hash. The backend keeps a trial record for the
+                device under that hash, with the trial's start and end times, so that a
+                trial cannot be restarted on the same device. The Android ID itself is
+                never stored.
             </p>
             <p>
                 Requests to the backend are protected by Firebase App Check, which
@@ -226,9 +227,19 @@
             <p>
                 Paracosm can be unlocked with a one-time purchase made through Google
                 Play. Google Play processes the payment under its own terms and
-                privacy policy. Paracosm never receives payment details, and asks
-                Google Play only whether the user's Google Play account owns the
-                unlock.
+                privacy policy, and Paracosm never receives payment details.
+            </p>
+            <p>
+                Once Paracosm is unlocked, it sends the device's Android ID and the
+                unlock purchase's token from Google Play to the backend, which confirms
+                the purchase with Google Play and keeps an unlock record for the Google
+                Play account. The record holds one-way (SHA-256) hashes of the token and
+                of each device's Android ID, Google Play's order number for the unlock,
+                whether it was a test purchase, when it was recorded, and each device's
+                trial dates. The device's trial record, with everything it holds, moves
+                into the unlock record. If the unlock is refunded, each device gets its
+                trial record back, marked as refunded with the date. The token and the
+                Android ID themselves are never stored.
             </p>
         </section>
 
@@ -245,30 +256,41 @@
                 donation to the developer's backend on Google Firebase, together with
                 the device's Android ID and, once Paracosm is unlocked, the unlock
                 purchase's token from Google Play. The backend confirms the donation
-                with Google Play, then stores a supporter record containing one-way
-                (SHA-256) hashes of those two identifiers and, for each donation, its
-                Google Play order number, the donation product, the price Google Play
-                showed when it was recorded, and the date. The identifiers themselves
-                are never stored.
+                with Google Play, then records it on the trial or unlock record it
+                belongs to, with its Google Play order number, the donation product, the
+                price Google Play showed when it was recorded, whether it was a test
+                purchase, and the date, and marks that record as a supporter's. It also
+                keeps a record of each donation order, with the same details and a
+                one-way hash of the device that donated, so that each donation is
+                recorded only once and can be found if it is refunded. The identifiers
+                themselves are never stored.
             </p>
             <p>
-                Supporter records let Paracosm show a Supporter badge, and let the
-                developer recognise reports from supporters so they can be looked at
-                first. To know whether to show the badge, Paracosm sends the same two
-                identifiers to the backend once after it is installed, about once a
-                day while the badge is shown, and again before an error report is
-                sent. The backend uses them to look for a matching supporter record,
-                and when it finds one, it adds any hash the record was missing, so a
-                supporter is recognised on each of their devices.
+                Being recognised as a supporter lets Paracosm show a Supporter badge,
+                and lets the developer recognise reports from supporters so they can be
+                looked at first. To know whether to show the badge, Paracosm sends the
+                same identifiers to the backend once after it is installed, each time
+                Home opens while the badge is shown, and again before an error report
+                is sent. The backend uses them only to find the matching trial or
+                unlock record.
             </p>
             <p>
                 Once a day, the backend asks Google Play which purchases were
                 refunded, charged back, or cancelled in the last 30 days. When a
-                donation is among them, the backend marks it as refunded in its
-                supporter record, with the date it was marked. A refunded donation no
-                longer counts, and a supporter whose donations have all been refunded
-                is no longer recognised as a supporter, so their Supporter badge is
-                removed.
+                donation is among them, the backend marks it as refunded on its record,
+                with the date it was marked. A refunded donation no longer counts, and
+                someone whose donations have all been refunded is no longer recognised
+                as a supporter, so their Supporter badge is removed.
+            </p>
+            <p>
+                After an unlock, or after a first donation, Paracosm asks once for an
+                optional name or username and an optional Discord username. They are
+                sent to the backend with the device's Android ID and, once Paracosm is
+                unlocked, the unlock purchase's token, and stored on the matching trial
+                or unlock record. An answer left blank is stored as "Not Provided". Only
+                the developer sees them, to recognise who unlocked or donated and to
+                give roles in Paracosm's Discord server by hand. Paracosm never shows
+                them to anyone.
             </p>
         </section>
 
@@ -339,7 +361,7 @@
                 device belongs to a supporter, so that supporters' reports can be
                 marked and looked at first. The encrypted attachment includes the same
                 one-way hashes of the device's Android ID and of the unlock purchase's
-                token that supporter records use.
+                token that trial and unlock records use.
             </p>
             <p>
                 Users can also share suggestions by posting them in the #suggestions
@@ -391,17 +413,19 @@
                 is subject to their own retention and deletion practices.
             </p>
             <p>
-                Trial records are kept for as long as Paracosm offers trials, so
-                that a trial cannot be reused. Supporter records are kept for as
-                long as Paracosm recognises supporters. Error records are deleted
+                Trial and unlock records, with the donations, name, and Discord username
+                they hold, and donation order records, are kept for as long as Paracosm
+                offers trials, unlocks, and donations, so that a trial cannot be reused
+                and purchases stay recognised. Error records are deleted
                 automatically after 90 days. Messages posted to Paracosm's Discord
                 server, content reports, and error reports sent by email are kept for
                 as long as they are useful for investigating problems.
             </p>
             <p>
                 Users may request deletion of reports they submitted, including an
-                error record or Discord post, identified by its Error ID, of their
-                device's trial record, or of their supporter record, by contacting the email address below.
+                error record or Discord post, identified by its Error ID, or of their
+                trial or unlock record, including its name and Discord username, by
+                contacting the email address below.
                 Additional information may be needed to identify the relevant
                 record.
             </p>
