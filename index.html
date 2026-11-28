@@ -45,7 +45,7 @@
     <header>
         <div class="brand">Paracosm</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 21, 2026 (revision 2)</p>
+        <p class="updated">Last updated: November 27, 2026 (revision 3)</p>
     </header>
 
     <main>
@@ -88,6 +88,14 @@
                 unlock purchase's token from Google Play, whether the device belongs
                 to a supporter, and when its free trial ends, so that it can check
                 these without a network connection.
+            </p>
+            <p>
+                Paracosm also keeps an Error History on the device: the newest 30
+                errors it has shown, each with copies of the diagnostic files that
+                belong to it, so that an error report can still be sent later. These
+                copies can include parts of the user's content, such as messages and
+                story text sent to or returned by an AI model. The Error History is
+                not synchronized through Google Drive.
             </p>
             <p>
                 This information remains on the device unless a feature requiring
@@ -297,9 +305,31 @@
                 runtime logs, and details about application interactions.
             </p>
             <p>
-                Diagnostic reports are not automatically sent to the developer.
-                Users can voluntarily submit an encrypted error-report attachment
-                through an email application.
+                When an error happens, Paracosm automatically sends its details to the
+                developer's backend on Google Firebase, protected by Firebase App
+                Check. These details are the error's ID and title, the app version,
+                and a technical description of the error: its message, where in
+                Paracosm it happened, and the technical trace that led to it. They
+                never include the device's Android ID, account or purchase
+                information, API keys, or the user's files. An error's message can
+                sometimes include names or short pieces of the user's content, such as
+                the name of a Paracosm or character, or part of an AI response that
+                could not be read. The backend stores these details in an error record
+                and posts them to a private channel in Paracosm's Discord server that
+                only the developer can see.
+            </p>
+            <p>
+                Users can also choose to send a full error report, either by posting
+                it to the public #error-reports channel in Paracosm's Discord server or
+                through an email application. A posted report shows the error's ID and
+                title, the app version, and the message Paracosm showed, which anyone
+                in the Discord server can read. It also carries an encrypted
+                attachment that only the developer can open, containing the device's
+                runtime log, the technical description of the error, and the
+                diagnostic files that belong to it, which can include user-written
+                messages, conversation history, and other content sent to or returned
+                by an AI model. When a report is posted, the backend marks the error's
+                record as reported.
             </p>
             <p>
                 Before an error report is sent, Paracosm asks the backend whether the
@@ -325,7 +355,8 @@
             <h2>11. Data Security</h2>
             <p>
                 Paracosm uses HTTPS connections when communicating with Venice,
-                Google, and Firebase services. The user's Venice API key is stored in
+                Google, and Firebase services, and its backend uses HTTPS when posting
+                to Discord. The user's Venice API key is stored in
                 encrypted local storage backed by Android's security facilities, and
                 is sent only to Venice.
             </p>
@@ -359,12 +390,14 @@
             <p>
                 Trial records are kept for as long as Paracosm offers trials, so
                 that a trial cannot be reused. Supporter records are kept for as
-                long as Paracosm recognises supporters. Content reports and diagnostic
-                reports are kept for as long as they are useful for investigating
-                problems.
+                long as Paracosm recognises supporters. Error records are deleted
+                automatically after 90 days. Messages posted to Paracosm's Discord
+                server, content reports, and error reports sent by email are kept for
+                as long as they are useful for investigating problems.
             </p>
             <p>
-                Users may request deletion of reports they submitted, of their
+                Users may request deletion of reports they submitted, including an
+                error record or Discord post, identified by its Error ID, of their
                 device's trial record, or of their supporter record, by contacting the email address below.
                 Additional information may be needed to identify the relevant
                 record.
@@ -386,8 +419,10 @@
             <h2>14. Third-Party Services</h2>
             <p>
                 Paracosm integrates with Venice, Google Sign-In, Google Drive, Google
-                Firebase, Google Play services, and Google Play Billing. Through
-                Venice, requests also reach the companies that make Venice's models.
+                Firebase, Google Play services, Google Play Billing, and Discord, which
+                hosts Paracosm's community server and the channels error reports are
+                posted to. Through Venice, requests also reach the companies that make
+                Venice's models.
                 These services operate under their applicable terms and privacy
                 policies.
             </p>
@@ -396,6 +431,8 @@
                 <a href="https://venice.ai/legal/privacy-policy">venice.ai/legal/privacy-policy</a>.
                 Google's privacy information is available at
                 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
+                Discord's privacy information is available at
+                <a href="https://discord.com/privacy">discord.com/privacy</a>.
             </p>
         </section>
 
