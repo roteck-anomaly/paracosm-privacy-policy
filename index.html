@@ -45,7 +45,7 @@
     <header>
         <div class="brand">Paracosm</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 29, 2026 (revision 6)</p>
+        <p class="updated">Last updated: November 30, 2026 (revision 7)</p>
     </header>
 
     <main>
@@ -250,8 +250,10 @@
                 the purchase with Google Play and keeps an unlock record for the Google
                 Play account. The record holds one-way (SHA-256) hashes of the token and
                 of each device's Android ID, Google Play's order number for the unlock,
-                whether it was a test purchase, when it was recorded, and each device's
-                trial dates. The device's trial record, with everything it holds, moves
+                the amount paid for it and the amount the developer kept after Google
+                Play's fee and taxes (when Google Play provides them), whether it was a
+                test purchase, when it was recorded, and each device's trial dates. The
+                device's trial record, with everything it holds, moves
                 into the unlock record. If the unlock is refunded, each device gets its
                 trial record back, marked as refunded with the date. The token and the
                 Android ID themselves are never stored.
@@ -275,27 +277,35 @@
                 belongs to, with its Google Play order number, the donation product, the
                 price Google Play showed when it was recorded, whether it was a test
                 purchase, and the date, and marks that record as a supporter's. It also
-                keeps a record of each donation order, with the same details and a
-                one-way hash of the device that donated, so that each donation is
+                keeps a record of each donation order, with the same details, the
+                amount paid and the amount the developer kept after Google Play's fee
+                and taxes (when Google Play provides them), and a one-way hash of the
+                device that donated, so that each donation is
                 recorded only once and can be found if it is refunded. The identifiers
                 themselves are never stored.
             </p>
             <p>
                 Being recognised as a supporter lets Paracosm show a Supporter badge,
                 and lets the developer recognise reports from supporters so they can be
-                looked at first. To know whether to show the badge, Paracosm sends the
-                same identifiers to the backend once after it is installed, each time
-                Home opens while the badge is shown, and again before an error report
-                is sent. The backend uses them only to find the matching trial or
-                unlock record.
+                looked at first. To keep the Supporter badge and the unlock up to date,
+                Paracosm sends the same identifiers to the backend each time it is
+                opened or returned to, and again before an error report is sent. The
+                backend uses them only to find the matching trial or unlock record and
+                to ask Google Play about the purchases on it.
             </p>
             <p>
-                Once a day, the backend asks Google Play which purchases were
-                refunded, charged back, or cancelled in the last 30 days. When a
-                donation is among them, the backend marks it as refunded on its record,
-                with the date it was marked. A refunded donation no longer counts, and
-                someone whose donations have all been refunded is no longer recognised
-                as a supporter, so their Supporter badge is removed.
+                The backend learns about refunds in three ways. Google Play notifies it
+                as purchases are refunded, charged back, or cancelled. Each time
+                Paracosm sends the identifiers above, the backend asks Google Play about
+                that person's own donations and unlock. And once a day, it asks Google
+                Play which purchases were refunded, charged back, or cancelled in the
+                last 30 days, and about every purchase recorded in the last year that is
+                not yet marked as refunded. When a donation has been refunded, the
+                backend marks it as refunded on its record, with the date it was marked.
+                A refunded donation no longer counts, and someone whose donations have
+                all been refunded is no longer recognised as a supporter, so their
+                Supporter badge is removed. A refunded unlock is handled as described in
+                Free Trial and Unlock Purchase.
             </p>
             <p>
                 After an unlock, or after a first donation, Paracosm asks once for an
