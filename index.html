@@ -45,7 +45,7 @@
     <header>
         <div class="brand">Paracosm</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: November 29, 2026 (revision 5)</p>
+        <p class="updated">Last updated: November 29, 2026 (revision 6)</p>
     </header>
 
     <main>
@@ -132,6 +132,19 @@
                 the user's Venice account. They go straight from the device to Venice
                 and never pass through the developer's backend. The developer does not
                 receive or store the content of these requests.
+            </p>
+            <p>
+                If the user saves their own Claude API key from Anthropic (anthropic.com)
+                and turns on "Use Claude instead of Venice" in API Keys, every request
+                that writes text is instead sent straight from the device to Anthropic
+                with that key, and is billed to the user's own Anthropic account. These
+                requests carry the same kinds of information listed above, and they never
+                pass through Venice or the developer's backend. Requests that draw
+                character portraits and scenes still go to Venice. Anthropic's handling of
+                these requests is described in its
+                <a href="https://www.anthropic.com/legal/privacy">Privacy Policy</a>, and
+                Anthropic's own terms and Usage Policy apply to the user's Anthropic
+                account. The setting is off unless the user turns it on.
             </p>
             <p>
                 Venice states that it does not store the content of requests or
@@ -382,10 +395,11 @@
             <h2>11. Data Security</h2>
             <p>
                 Paracosm uses HTTPS connections when communicating with Venice,
-                Google, and Firebase services, and its backend uses HTTPS when posting
-                to Discord. The user's Venice API key is stored in
+                Anthropic, Google, and Firebase services, and its backend uses HTTPS
+                when posting to Discord. The user's Venice API key is stored in
                 encrypted local storage backed by Android's security facilities, and
-                is sent only to Venice.
+                is sent only to Venice. A Claude API key, if the user saves one, is
+                stored the same way and is sent only to Anthropic.
             </p>
             <p>
                 Error-report attachments are encrypted before being prepared for
@@ -411,8 +425,9 @@
                 cloud copies.
             </p>
             <p>
-                Data transmitted to Venice, and to the companies that make its models,
-                is subject to their own retention and deletion practices.
+                Data transmitted to Venice, to the companies that make its models, and
+                to Anthropic when the user turns on "Use Claude instead of Venice", is
+                subject to their own retention and deletion practices.
             </p>
             <p>
                 Trial and unlock records, with the donations, name, and Discord username
@@ -451,13 +466,17 @@
                 Firebase, Google Play services, Google Play Billing, and Discord, which
                 hosts Paracosm's community server and the channels error reports are
                 posted to. Through Venice, requests also reach the companies that make
-                Venice's models.
+                Venice's models. When the user saves their own Claude API key and turns
+                on "Use Claude instead of Venice", Paracosm also integrates with
+                Anthropic directly.
                 These services operate under their applicable terms and privacy
                 policies.
             </p>
             <p>
                 Venice's privacy information is available at
                 <a href="https://venice.ai/legal/privacy-policy">venice.ai/legal/privacy-policy</a>.
+                Anthropic's privacy information is available at
+                <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.
                 Google's privacy information is available at
                 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
                 Discord's privacy information is available at
