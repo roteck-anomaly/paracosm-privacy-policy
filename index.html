@@ -69,8 +69,8 @@
             <p>
                 Paracosm primarily stores user-created content locally on the
                 user's device. This includes fictional worlds, character profiles,
-                locations, conversations, application settings, and character
-                portraits.
+                locations, conversations, application settings, character
+                portraits and their descriptions, and scenes.
             </p>
             <p>
                 API keys entered by the user are stored in encrypted local storage
@@ -111,11 +111,14 @@
             <p>
                 Paracosm uses AI models to generate narrative responses, character
                 dialogue, story summaries, and other fictional content. Every model is
-                reached through Venice (venice.ai), an AI service that passes each
-                request to the company that makes the model it is for. Every model that
-                writes text in Paracosm is one of Anthropic's Claude models, so these
-                requests are passed to Anthropic. Paracosm chooses which Claude model
-                handles each kind of request; the user does not choose one.
+                reached through Venice (venice.ai), an AI service that runs some models
+                itself and passes requests for the others to the company that makes the
+                model. Most of the text in Paracosm is written by Anthropic's Claude
+                models, so those requests are passed to Anthropic. Story summaries,
+                characters who join partway through a story, and updates to a world's
+                details are written by a model made by Z.ai that Venice runs itself.
+                Paracosm chooses which text model handles each kind of request; the
+                user does not choose one.
             </p>
             <p>
                 To provide these features, Paracosm transmits relevant information
@@ -149,29 +152,46 @@
         </section>
 
         <section>
-            <h2>4. Character Portrait Generation</h2>
+            <h2>4. Character Portraits and Scenes</h2>
             <p>
-                Paracosm supports optional AI-generated character portraits, which are
-                generated through Venice with the user's own Venice API key. Character
-                descriptions and, when the user chooses to use one, the character's
-                current portrait as a reference image are transmitted to Venice, which
-                passes them to the company that makes the image model Paracosm uses for
-                portraits.
+                Paracosm supports optional AI-generated character portraits and scenes,
+                which are generated through Venice with the user's own Venice API key.
+                The user chooses which image model draws them. Venice runs the chosen
+                image model itself or passes the request to the company that makes it.
             </p>
             <p>
-                Some portraits are kept modest, for example when the user's Venice
-                account does not have Venice's Pro plan, or when the character is not
-                clearly an adult. For these, Paracosm first sends a copy of the
-                character's description through Venice to an AI model that removes
-                mature details. That copy is only used for the portrait and is never
-                saved. Whether the user's Venice account has the Pro plan is a setting
-                the user chooses, stored on the device.
+                Before a portrait is drawn, Paracosm sends the character's description
+                through Venice to a text model that writes the portrait's description.
+                That description and, when the user chooses to use one, the character's
+                current portrait as a reference image are then sent through Venice to
+                the image model. Some portraits are kept modest, for example when the
+                user's Venice account does not have Venice's Pro plan, or when the
+                character is not clearly an adult; their descriptions leave out mature
+                details. Each portrait's description is saved with the portrait on the
+                device, so the same portrait can be drawn again later. Whether the
+                user's Venice account has the Pro plan is a setting the user chooses,
+                stored on the device.
+            </p>
+            <p>
+                A scene is a picture of a moment in the user's story. To describe it,
+                Paracosm sends the story so far, the world's details, and the details of
+                the characters in the story through Venice to a text model. That
+                description and the current portraits of the characters in view, as
+                reference images, are then sent through Venice to the image model.
+                Scenes are kept modest the same way portraits are. Each scene and its
+                description are saved on the device, in the Paracosm's Scene Library.
+            </p>
+            <p>
+                When the user adjusts a portrait or a scene, the user's instructions and
+                the current portrait or scene are sent through Venice to the image model
+                in the same way.
             </p>
             <p>
                 When a user uploads a photo as a character's portrait, Paracosm asks
                 whether it is a photo of a real person. If the user answers yes,
                 Paracosm stores a small marker beside the portrait on the device, and
-                every portrait generated from that photo is kept modest. The marker is
+                every portrait generated from that photo, and every scene that shows
+                it, is kept modest. The marker is
                 included when the character is backed up, synchronized, or shared. It
                 is never sent to an AI service.
             </p>
@@ -187,7 +207,8 @@
             </p>
             <p>
                 Synchronized content may include saved fictional worlds,
-                characters, conversations, portraits, and application settings.
+                characters, conversations, portraits, scenes, and application
+                settings.
                 The selected Google account email address is stored locally
                 to identify the account used for synchronization.
             </p>
