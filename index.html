@@ -111,12 +111,15 @@
             <p>
                 Paracosm uses AI models to generate narrative responses, character
                 dialogue, story summaries, and other fictional content. Every model is
-                reached through Venice (venice.ai), an AI service that runs some models
-                itself and passes requests for the others to the company that makes the
-                model. Most of the text in Paracosm is written by Anthropic's Claude
-                models, so those requests are passed to Anthropic. Story summaries,
-                characters who join partway through a story, and updates to a world's
-                details are written by a model made by Z.ai that Venice runs itself.
+                reached through Venice (venice.ai), an AI service that offers two kinds
+                of models. Private models run on hardware Venice controls, or on its
+                partners' hardware under zero-data-retention contracts. For anonymized
+                models, Venice passes each request to the company that makes the model
+                without the user's Venice identity. Most of the text in Paracosm is
+                written by Anthropic's Claude models, which are anonymized models, so
+                those requests are passed to Anthropic. Story summaries, characters who
+                join partway through a story, and updates to a world's details are
+                written by a model made by Z.ai that Venice offers as a private model.
                 Paracosm chooses which text model handles each kind of request; the
                 user does not choose one.
             </p>
@@ -137,13 +140,16 @@
                 receive or store the content of these requests.
             </p>
             <p>
-                Venice states that it does not store the content of requests or
-                responses, and that it prohibits the companies that make its models
-                from storing, retaining, or using that content beyond the time needed
-                to return a response. Those companies do receive the content of each
-                request in order to process it. Venice's handling of requests is
-                described in its <a href="https://venice.ai/legal/privacy-
-                policy">Privacy Policy</a>.
+                Venice states that it does not store or log the content of requests
+                and responses for normal use. For private models, Venice states that
+                the content is not kept after the request completes, which Venice and
+                its partners commit to by contract. For anonymized models, such as
+                Anthropic's, the company that makes the model receives the content of
+                each request, without the user's Venice identity, and handles it under
+                its own retention and privacy policies, which Venice does not control.
+                Venice states that it requires those companies not to use the content to
+                train their models. Venice's handling of requests is described in its
+                <a href="https://venice.ai/legal/privacy-policy">Privacy Policy</a>.
             </p>
             <p>
                 Users should avoid including sensitive personal information in content
@@ -156,8 +162,9 @@
             <p>
                 Paracosm supports optional AI-generated character portraits and scenes,
                 which are generated through Venice with the user's own Venice API key.
-                The user chooses which image model draws them. Venice runs the chosen
-                image model itself or passes the request to the company that makes it.
+                The user chooses which image model draws them. Like the text models,
+                each image model is either a private model or an anonymized model (see
+                section 3).
             </p>
             <p>
                 Before a portrait is drawn, Paracosm sends the character's description
