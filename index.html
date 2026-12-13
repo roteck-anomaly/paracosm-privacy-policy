@@ -45,7 +45,7 @@
     <header>
         <div class="brand">Paracosm</div>
         <h1>Privacy Policy</h1>
-        <p class="updated">Last updated: December 7, 2026 (revision 9)</p>
+        <p class="updated">Last updated: December 13, 2026 (revision 10)</p>
     </header>
 
     <main>
@@ -150,6 +150,20 @@
                 receive or store the content of these requests.
             </p>
             <p>
+                The user can choose NanoGPT (nano-gpt.com), another AI service, instead
+                of Venice in Paracosm's API Keys settings. While NanoGPT is chosen, every
+                request described in this section, Keep Warm's included, and every
+                portrait and scene request described in section 4, is sent to NanoGPT
+                instead of Venice. The same information is sent either way. These
+                requests are made with the user's own NanoGPT API key, are billed to the
+                user's NanoGPT account, go straight from the device to NanoGPT, and never
+                pass through the developer's backend. NanoGPT passes each request to the
+                provider that runs the model and handles it under its own privacy policy
+                and terms. Everything this policy says about requests sent through Venice
+                applies in the same way to requests sent through NanoGPT, except Venice's
+                own statements about how it handles them.
+            </p>
+            <p>
                 Venice states that it does not store or log the content of requests
                 and responses for normal use. For private models, Venice states that
                 the content is not kept after the request completes, which Venice and
@@ -182,7 +196,9 @@
                 That description and, when the user chooses to use one, the character's
                 current portrait as a reference image are then sent through Venice to
                 the image model. Some portraits are kept modest, for example when the
-                user's Venice account does not have Venice's Pro plan, or when the
+                user's Venice account does not have Venice's Pro plan (or, with NanoGPT,
+                when the user has not said that explicit content is turned on in their
+                NanoGPT account), or when the
                 character is not clearly an adult; their descriptions leave out mature
                 details. Each portrait's description is saved with the portrait on the
                 device, so the same portrait can be drawn again later. Whether the
@@ -429,11 +445,11 @@
         <section>
             <h2>11. Data Security</h2>
             <p>
-                Paracosm uses HTTPS connections when communicating with Venice,
+                Paracosm uses HTTPS connections when communicating with Venice, NanoGPT,
                 Google, and Firebase services, and its backend uses HTTPS when posting
-                to Discord. The user's Venice API key is stored in
+                to Discord. The user's Venice and NanoGPT API keys are stored in
                 encrypted local storage backed by Android's security facilities, and
-                is sent only to Venice.
+                each is sent only to its own service.
             </p>
             <p>
                 Error-report attachments are encrypted before being prepared for
@@ -459,7 +475,7 @@
                 cloud copies.
             </p>
             <p>
-                Data transmitted to Venice, and to the companies that make its models,
+                Data transmitted to Venice or NanoGPT, and to the companies that make or run their models,
                 is subject to their own retention and deletion practices.
             </p>
             <p>
@@ -495,17 +511,19 @@
         <section>
             <h2>14. Third-Party Services</h2>
             <p>
-                Paracosm integrates with Venice, Google Sign-In, Google Drive, Google
+                Paracosm integrates with Venice, NanoGPT, Google Sign-In, Google Drive, Google
                 Firebase, Google Play services, Google Play Billing, and Discord, which
                 hosts Paracosm's community server and the channels error reports are
-                posted to. Through Venice, requests also reach the companies that make
-                Venice's models.
+                posted to. Through Venice or NanoGPT, requests also reach the companies
+                that make or run their models.
                 These services operate under their applicable terms and privacy
                 policies.
             </p>
             <p>
                 Venice's privacy information is available at
                 <a href="https://venice.ai/legal/privacy-policy">venice.ai/legal/privacy-policy</a>.
+                NanoGPT's privacy information is available at
+                <a href="https://nano-gpt.com/privacy">nano-gpt.com/privacy</a>.
                 Google's privacy information is available at
                 <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.
                 Discord's privacy information is available at
